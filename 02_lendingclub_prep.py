@@ -27,7 +27,7 @@ USECOLS = [
     "fico_range_low", "fico_range_high",
     "dti", "annual_inc", "loan_amnt", "term", "int_rate", "installment",
     "emp_length", "home_ownership", "verification_status",
-    # --- NON-TRADITIONAL block (also known at origination) ---
+    # --- NON-TRADITIONAL block (also known at origination) --- experimental parameters, these can be interchanged to find the best model parameters
     "purpose", "addr_state", "open_acc", "revol_util", "revol_bal",
     "mort_acc", "pub_rec", "earliest_cr_line", "total_acc",
     "application_type",
@@ -110,7 +110,7 @@ NON_TRADITIONAL = [
 # is a redlining-proxy risk; we MEASURE across it, we don't naively let the
 # model lean on it. Decide consciously whether addr_state stays in
 # NON_TRADITIONAL or moves to audit-only -- run it both ways and report.
-# ----------------------------------------------------------------------
+# ---------------------------------------------------------------------
 AUDIT_COLS = ["addr_state"]
 
 print(f"Resolved loans: {len(df):,}")
